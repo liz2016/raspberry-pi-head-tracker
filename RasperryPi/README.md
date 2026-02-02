@@ -1,3 +1,5 @@
+
+
 # 🎮 Raspberry Pi Head Tracker with MPU6050
 
 A complete head tracking system using Raspberry Pi and MPU6050 IMU sensor. The system reads accelerometer and gyroscope data, applies sensor fusion filtering, and displays a real-time 3D head visualization that follows your movements.
@@ -31,6 +33,7 @@ A complete head tracking system using Raspberry Pi and MPU6050 IMU sensor. The s
 - **Low latency** optimized for 60 FPS display
 - **YouTube 360° video support** - Play YouTube spatial videos with head tracking
 - **360° panorama viewer** - View local 360° images and videos
+- **HDMI/USB camera support** - Real-time camera feed with head tracking control
 
 ---
 
@@ -47,6 +50,9 @@ A complete head tracking system using Raspberry Pi and MPU6050 IMU sensor. The s
 - **Headband/mount** - To attach MPU6050 to your head
 - **Power bank** - For portable operation
 - **MPU9250** - 9-axis upgrade with magnetometer for yaw stability
+- **USB Camera** - Webcam or USB camera for live video feed
+- **HDMI Capture Card** - USB HDMI capture device for external video sources
+- **Raspberry Pi Camera Module** - Official Pi camera (v1/v2/HQ)
 
 ---
 
@@ -165,6 +171,21 @@ python3 youtube_spatial_viewer.py "https://www.youtube.com/watch?v=VIDEO_ID" --f
 
 **Note:** The YouTube viewer will automatically download the video temporarily and play it with head tracking. Works best with YouTube 360° videos.
 
+### Run HDMI/USB Camera Viewer
+
+```bash
+# Use default camera (index 0) with head tracking
+python3 hdmi_camera_viewer.py
+
+# Use a specific camera index
+python3 hdmi_camera_viewer.py -c 1
+
+# Use mouse control instead of sensor
+python3 hdmi_camera_viewer.py --no-sensor
+```
+
+**Note:** The camera viewer displays live video feed from USB cameras, HDMI capture cards, or Raspberry Pi Camera Module. Head tracking allows you to control the view angle (pan/tilt) of the camera feed.
+
 ### Command Line Options
 
 #### Head Tracker Display
@@ -182,13 +203,22 @@ python3 youtube_spatial_viewer.py "https://www.youtube.com/watch?v=VIDEO_ID" --f
 | `--sim` | Use mouse control instead of sensor |
 | `--fov <degrees>` | Set horizontal field of view (default: 90) |
 
+#### HDMI Camera Viewer
+
+| Option | Description |
+|--------|-------------|
+| `-c, --camera <index>` | Camera index to use (default: 0) |
+| `--no-sensor` | Disable head tracking, use mouse control |
+
 ### Keyboard Controls
 
 | Key | Action |
 |-----|--------|
-| `ESC` | Quit application |
+| `ESC` / `Q` | Quit application |
 | `R` | Reset orientation to center |
-| `C` / `SPACE` | Recalibrate sensor |
+| `C` / `SPACE` | Recalibrate sensor / Toggle info overlay |
+| `M` | Toggle mirror mode (camera viewer) |
+| `+` / `-` | Adjust field of view (camera viewer) |
 
 ---
 
@@ -201,6 +231,7 @@ Raspberry Pi/
 ├── head_tracker_display.py    # Main pygame display application
 ├── panorama_viewer.py         # 360° panorama/image viewer
 ├── youtube_spatial_viewer.py  # YouTube 360° video player with head tracking
+├── hdmi_camera_viewer.py      # HDMI/USB camera viewer with head tracking
 ├── requirements.txt           # Python dependencies
 └── README.md                  # This file
 ```
@@ -214,6 +245,7 @@ Raspberry Pi/
 | `head_tracker_display.py` | Pygame application with 3D head visualization, orientation gauges, and animated UI. |
 | `panorama_viewer.py` | 360° panorama/image viewer with head tracking support for local files. |
 | `youtube_spatial_viewer.py` | YouTube 360° video player that downloads and plays spatial videos with real-time head tracking. |
+| `hdmi_camera_viewer.py` | Live camera viewer for USB cameras, HDMI capture cards, or Pi Camera Module with head tracking control. |
 
 ---
 
